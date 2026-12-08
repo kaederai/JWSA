@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>Contact Us | JWSA Express</title>
+  <style>
+    :root { --green:#123c35; --green2:#245f50; --ink:#193a33; --muted:#687a73; --paper:#f8f8f4; --cream:#eeefe4; --mint:#dce9dc; --gold:#efd36d; --line:#dfe6dd; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 Arial, sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .site-header { max-width:1200px; min-height:82px; margin:auto; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { color:var(--green); font-size:20px; font-weight:800; letter-spacing:-.7px; }
+    .brand-light { font-weight:400; }
+    .site-nav { display:flex; gap:30px; color:#64746d; font-size:14px; font-weight:600; }
+    .site-nav a { padding:8px 0; }
+    .site-nav a:hover, .site-nav .active { color:var(--green); }
+    .site-nav .active { border-bottom:2px solid var(--gold); }
+    main { max-width:1200px; margin:24px auto 0; padding:0 32px; }
+    .page-hero { padding:50px 7%; border-radius:18px; background:radial-gradient(circle at 90% 5%,#dce9dc 0 105px,transparent 106px),linear-gradient(120deg,#eeefe4,#f5f1e6); }
+    .eyebrow { margin:0 0 13px; color:var(--green2); font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; }
+    h1,h2,p { margin-top:0; }
+    h1 { max-width:720px; margin-bottom:13px; color:var(--green); font-size:clamp(40px,6vw,62px); line-height:1.07; letter-spacing:-2.5px; }
+    h1 span { color:var(--green2); }
+    .hero-description { max-width:570px; margin:0; color:var(--muted); font-size:15px; }
+    .contact-layout { display:grid; grid-template-columns:.78fr 1.22fr; align-items:start; gap:56px; padding:58px 5% 82px; }
+    .contact-aside { padding-top:9px; }
+    .contact-aside h2 { max-width:340px; margin-bottom:13px; color:var(--green); font-size:34px; line-height:1.14; letter-spacing:-1.3px; }
+    .contact-aside > p:not(.eyebrow) { max-width:380px; margin-bottom:23px; color:var(--muted); font-size:14px; }
+    .contact-note { max-width:380px; margin:25px 0; padding:17px; border:1px solid #d9e5d9; border-radius:9px; display:flex; align-items:flex-start; gap:13px; background:var(--mint); }
+    .note-icon { color:#a86f48; font-size:20px; line-height:1.2; }
+    .contact-note p { margin:0; color:var(--green); font-size:13px; }
+    .text-link { display:inline-flex; align-items:center; gap:9px; color:var(--green); font-size:13px; font-weight:700; }
+    .text-link:hover { color:var(--green2); }
+    .contact-form { padding:29px; border:1px solid #e6e9e1; border-radius:12px; display:flex; flex-direction:column; gap:18px; background:white; box-shadow:0 14px 40px #17342e0b; }
+    .form-heading { margin:0 0 2px; color:var(--green); font-size:20px; letter-spacing:-.4px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+    .contact-form label { display:flex; flex-direction:column; gap:7px; color:var(--green); font-size:12px; font-weight:700; }
+    .contact-form input, .contact-form select, .contact-form textarea { width:100%; border:1px solid var(--line); border-radius:5px; background:#fcfdfb; color:var(--ink); font:400 14px Arial,sans-serif; transition:border-color .15s, box-shadow .15s; }
+    .contact-form input, .contact-form select { height:45px; padding:0 12px; }
+    .contact-form textarea { min-height:130px; padding:12px; resize:vertical; }
+    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color:var(--green2); box-shadow:0 0 0 3px #245f5017; outline:0; }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color:#95a19a; }
+    .submit-button { align-self:flex-start; padding:13px 18px; border:0; border-radius:5px; display:inline-flex; align-items:center; gap:14px; background:var(--green); color:white; font-size:13px; font-weight:700; cursor:pointer; }
+    .submit-button:hover { background:var(--green2); }
+    .site-footer { max-width:1200px; min-height:78px; margin:auto; padding:18px 32px; border-top:1px solid #e3e7df; display:flex; justify-content:space-between; align-items:center; gap:18px; color:var(--muted); font-size:12px; }
+    .footer-brand { color:var(--green); font-size:16px; font-weight:800; }
+    .site-footer p { margin:0; }
+    @media (max-width:760px) {
+      .site-header { padding:16px 20px; }
+      .site-nav { gap:16px; font-size:12px; }
+      main { margin-top:12px; padding:0 14px; }
+      .page-hero { padding:41px 25px; background:linear-gradient(135deg,#eeefe4,#f5f1e6); }
+      h1 { font-size:clamp(38px,10vw,54px); }
+      .contact-layout { grid-template-columns:1fr; gap:25px; padding:42px 10px 58px; }
+      .contact-aside h2 { font-size:30px; }
+      .contact-form { padding:22px; }
+      .site-footer { padding:17px 20px; flex-wrap:wrap; }
+    }
+    @media (max-width:440px) { .brand { font-size:17px; } .site-nav { gap:11px; font-size:11px; } .form-row { grid-template-columns:1fr; } .site-footer p { order:3; flex-basis:100%; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="JWSA Express home">JWSA <span class="brand-light">Express</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a class="active" href="/contact" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero contact-hero">
+      <p class="eyebrow">Contact JWSA Express</p>
+      <h1>We&rsquo;d love to <span>hear from you.</span></h1>
+      <p class="hero-description">Have a question, suggestion, or just want to say hello? Send us a note and start a conversation.</p>
+    </section>
+
+    <section class="contact-layout">
+      <aside class="contact-aside">
+        <p class="eyebrow">Start a conversation</p>
+        <h2>How can we help?</h2>
+        <p>Whether you&rsquo;re a student, a family member, or a future friend of JWSA Express, we&rsquo;re glad you&rsquo;re here.</p>
+        <div class="contact-note"><span class="note-icon" aria-hidden="true">&#10035;</span><p>Tell us a little about what you&rsquo;re looking for, and we&rsquo;ll take it from there.</p></div>
+        <a class="text-link" href="/about">More about JWSA Express <span aria-hidden="true">&#8594;</span></a>
+      </aside>
+
+      <form class="contact-form" action="#" method="get">
+        <h2 class="form-heading">Send us a message</h2>
+        <div class="form-row">
+          <label for="name">Your name<input id="name" name="name" type="text" placeholder="Name" autocomplete="name" required></label>
+          <label for="email">Email address<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+        </div>
+        <label for="topic">What&rsquo;s this about?
+          <select id="topic" name="topic" required>
+            <option value="" selected disabled>Choose a topic</option>
+            <option>Student support</option>
+            <option>General question</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label for="message">Your message<textarea id="message" name="message" rows="5" placeholder="Write a little about how we can help&#8230;" required></textarea></label>
+        <button class="submit-button" type="submit">Send your message <span aria-hidden="true">&#8594;</span></button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="/">JWSA <span class="brand-light">Express</span></a><p>Learning, growing, moving forward.</p><span>&copy; JWSA Express</span></footer>
+</body>
+</html>

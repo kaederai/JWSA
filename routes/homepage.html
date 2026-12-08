@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>JWSA Express | Home</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f8f3; color: #17342e; font: 16px Arial, sans-serif; }
+    header, footer { padding: 20px max(24px, calc((100% - 1100px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    header { background: #fff; } nav { display: flex; gap: 24px; } a { color: #1f5b4d; text-decoration: none; } a:hover { text-decoration: underline; }
+    main { max-width: 1100px; margin: 34px auto; padding: 0 24px; } section { margin-bottom: 36px; }
+    .hero { min-height: 360px; padding: 55px; border-radius: 14px; background: #f0efe5; display: flex; align-items: center; }
+    .hero-copy { max-width: 620px; } .eyebrow { color: #1f5b4d; font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { margin: 14px 0; color: #123c35; font-size: clamp(38px, 6vw, 62px); line-height: 1.05; } h1 span { color: #1f5b4d; }
+    p { color: #63736e; line-height: 1.7; } .button { display: inline-block; margin: 10px 12px 0 0; padding: 13px 18px; border-radius: 5px; background: #123c35; color: white; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } .card { padding: 24px; border: 1px solid #e2e6dc; border-radius: 8px; background: white; }
+    h2, h3 { color: #123c35; } footer { border-top: 1px solid #e2e6dc; color: #63736e; font-size: 13px; }
+    @media (max-width: 650px) { header, footer { padding: 18px 20px; flex-wrap: wrap; } nav { gap: 14px; } .hero { padding: 34px 24px; } .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="JWSA Express home"><span>JWSA <span class="brand-light">Express</span></span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="active" href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero home-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A place to learn and grow</p>
+        <h1>Make your next step <span>count.</span></h1>
+        <p class="hero-description">JWSA Express is here to support students as they learn, discover their strengths, and build a brighter future.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/about">Get to know us <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="/contact">Talk to our team</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="art-card art-card-back"></div>
+        <div class="art-card art-card-front"><span class="art-kicker">KEEP GOING</span><span class="art-scribble">Your<br>future<br>is yours.</span><span class="art-star">✳</span></div>
+        <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+        <div class="art-caption">Learn with purpose. Grow with confidence.</div>
+      </div>
+    </section>
+
+    <section class="section intro-section">
+      <div class="section-heading">
+        <p class="eyebrow">What matters here</p>
+        <h2>Room to learn.<br><span>Support to thrive.</span></h2>
+      </div>
+      <p class="section-lead">Every student has potential. We aim to make the learning experience welcoming, encouraging, and full of opportunity.</p>
+    </section>
+
+    <section class="feature-grid" aria-label="Our values">
+      <article class="feature-card"><span class="feature-icon icon-yellow">01</span><h3>Student first</h3><p>We listen, encourage questions, and keep students at the heart of what we do.</p></article>
+      <article class="feature-card"><span class="feature-icon icon-peach">02</span><h3>Keep growing</h3><p>We celebrate progress and make space for every student to find their path.</p></article>
+      <article class="feature-card"><span class="feature-icon icon-mint">03</span><h3>Move forward</h3><p>We believe small steps, taken with confidence, can open up big possibilities.</p></article>
+    </section>
+
+    <section class="cta-band"><div><p class="eyebrow">We’re here for you</p><h2>Have a question or an idea?</h2></div><a class="button button-light" href="/contact">Get in touch <span aria-hidden="true">→</span></a></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="/"><span>JWSA <span class="brand-light">Express</span></span></a><p>Learning, growing, moving forward.</p><span class="copyright">© JWSA Express</span></footer>
+</body>
+</html>

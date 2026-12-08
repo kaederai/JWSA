@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Students | JWSA Express</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20261f;
+      --muted: #747a70;
+      --line: #e5e8df;
+      --paper: #ffffff;
+      --canvas: #f7f7f2;
+      --green: #315a43;
+      --green-dark: #234532;
+      --green-soft: #edf3ec;
+      --yellow: #f0d778;
+      --red: #a8443b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .eyebrow { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.08; letter-spacing: -.055em; }
+    .subtitle { margin: 11px 0 0; color: var(--muted); font-size: 15px; }
+
+    .layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .panel { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: 0 8px 28px rgba(31, 43, 31, .035); }
+    .form-panel { padding: 22px; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 19px; }
+    h2 { margin: 0; font-size: 16px; letter-spacing: -.025em; }
+    .form-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .field { display: block; margin-top: 15px; }
+    .field span { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 700; }
+    input {
+      width: 100%; height: 43px; padding: 0 12px; border: 1px solid var(--line);
+      border-radius: 9px; outline: none; background: white; color: var(--ink); font: inherit; font-size: 13px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: #71917a; box-shadow: 0 0 0 3px rgba(49, 90, 67, .1); }
+    button { font: inherit; cursor: pointer; }
+    .primary-button {
+      width: 100%; min-height: 43px; margin-top: 20px; padding: 0 15px; border: 0; border-radius: 9px;
+      background: var(--green); color: white; font-size: 13px; font-weight: 700; transition: background .15s, transform .15s;
+    }
+    .primary-button:hover { background: var(--green-dark); }
+    .primary-button:active { transform: translateY(1px); }
+    .secondary-button, .icon-button {
+      min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px;
+      background: white; color: var(--ink); font-size: 12px; font-weight: 650;
+    }
+    .secondary-button:hover, .icon-button:hover { background: #f6f7f3; }
+    .cancel-button { width: 100%; margin-top: 9px; }
+    .notice { min-height: 17px; margin: 12px 0 0; color: var(--green); font-size: 12px; line-height: 1.4; }
+    .notice.error { color: var(--red); }
+
+    .list-panel { min-width: 0; }
+    .list-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+    .list-title { display: flex; align-items: center; gap: 10px; }
+    .count-badge { display: grid; min-width: 25px; height: 25px; place-items: center; padding: 0 7px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; }
+    .list-tools { display: flex; align-items: center; gap: 9px; }
+    .search-input { width: min(260px, 34vw); height: 36px; font-size: 12px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 12px 18px; background: #fbfcf9; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    td { padding: 14px 18px; border-top: 1px solid #eef0eb; font-size: 13px; }
+    td:first-child { width: 68px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .student-name { font-weight: 700; }
+    .course-pill { display: inline-block; padding: 5px 9px; border-radius: 20px; background: #f4f5f0; color: #535b50; font-size: 11px; font-weight: 650; }
+    .actions { display: flex; justify-content: flex-end; gap: 7px; }
+    .action-button { min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); font-size: 11px; font-weight: 650; }
+    .action-button:hover { background: #f6f7f3; }
+    .action-button.delete { color: var(--red); }
+    .empty-state { padding: 44px 20px; text-align: center; color: var(--muted); }
+    .empty-icon { display: grid; width: 42px; height: 42px; margin: 0 auto 12px; place-items: center; border-radius: 14px; background: var(--green-soft); color: var(--green); font-size: 20px; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13px; }
+    .empty-state span { font-size: 12px; }
+    .loading { padding: 28px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    @media (max-width: 760px) {
+      main { padding: 34px 16px 44px; }
+      .intro { align-items: start; margin-bottom: 22px; }
+      .layout { grid-template-columns: 1fr; }
+      .form-panel { order: 0; }
+    }
+    @media (max-width: 480px) {
+      .intro { display: block; }
+      .subtitle { font-size: 13px; }
+      .list-header { padding: 16px; }
+      .list-header { flex-wrap: wrap; }
+      .list-tools { flex: 1; }
+      .search-input { min-width: 0; width: 100%; }
+      th, td { padding: 12px; }
+      td:first-child { width: 48px; }
+      .actions { gap: 5px; }
+      .action-button { padding: 0 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Student records</p>
+        <h1 id="page-title">Student Management</h1>
+      
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="form-title">Add a student</h2>
+          </div>
+        </div>
+        <form id="student-form">
+          <input type="hidden" id="student-id">
+          <label class="field" for="student-name">
+            <span>Full name</span>
+            <input id="student-name" name="name" type="text" maxlength="100" required>
+          </label>
+          <label class="field" for="student-email">
+            <span>Email</span>
+            <input id="student-email" name="email" type="email" maxlength="100" required>
+          </label>
+          <label class="field" for="student-course">
+            <span>Course</span>
+            <input id="student-course" name="course" type="text" maxlength="50" required>
+          </label>
+          <label class="field" for="student-year-level">
+            <span>Year level</span>
+            <input id="student-year-level" name="yearLevel" type="number" min="1" step="1" required>
+          </label>
+          <button class="primary-button" id="submit-button" type="submit">Add student</button>
+          <button class="secondary-button cancel-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+          <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="list-title">
+        <div class="list-header">
+          <div class="list-title">
+            <h2 id="list-title">All students</h2>
+            <span class="count-badge" id="student-count">0</span>
+          </div>
+          <div class="list-tools">
+            <input class="search-input" id="student-search" type="search" placeholder="Search all students..." aria-label="Search student records">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Course</th><th>Year level</th><th aria-label="Actions"></th></tr>
+            </thead>
+            <tbody id="student-list">
+              <tr><td class="loading" colspan="5">Loading students…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const form = document.querySelector("#student-form");
+    const idInput = document.querySelector("#student-id");
+    const nameInput = document.querySelector("#student-name");
+    const emailInput = document.querySelector("#student-email");
+    const courseInput = document.querySelector("#student-course");
+    const yearLevelInput = document.querySelector("#student-year-level");
+    const formTitle = document.querySelector("#form-title");
+    const formNote = document.querySelector("#form-note");
+    const submitButton = document.querySelector("#submit-button");
+    const cancelButton = document.querySelector("#cancel-edit");
+    const notice = document.querySelector("#notice");
+    const studentList = document.querySelector("#student-list");
+    const studentCount = document.querySelector("#student-count");
+    const searchInput = document.querySelector("#student-search");
+    let searchTimer;
+    let latestLoad = 0;
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...options.headers },
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || "Something went wrong.");
+      return result;
+    }
+
+    function showNotice(message, isError = false) {
+      notice.textContent = message;
+      notice.classList.toggle("error", isError);
+    }
+
+    function addCell(row, value, className = "") {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (className) cell.className = className;
+      row.appendChild(cell);
+      return cell;
+    }
+
+    function renderStudents(students, searchTerm = "") {
+      studentCount.textContent = students.length;
+      studentList.replaceChildren();
+
+      if (students.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.innerHTML = '<div class="empty-state"><span class="empty-icon" aria-hidden="true">＋</span><strong>No students yet</strong><span>Add a student using the form to get started.</span></div>';
+        if (searchTerm) {
+          cell.querySelector("strong").textContent = "No matching students";
+          cell.querySelector(".empty-state span:last-child").textContent = "Try a different search term.";
+        }
+        row.appendChild(cell);
+        studentList.appendChild(row);
+        return;
+      }
+
+      students.forEach((student) => {
+        const row = document.createElement("tr");
+        addCell(row, student.name, "student-name");
+        addCell(row, student.email || "—");
+
+        const courseCell = document.createElement("td");
+        const coursePill = document.createElement("span");
+        coursePill.className = "course-pill";
+        coursePill.textContent = student.course;
+        courseCell.appendChild(coursePill);
+        row.appendChild(courseCell);
+        addCell(row, student.yearLevel ?? "—");
+
+        const actionCell = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "action-button";
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => startEditing(student));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "action-button delete";
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteStudent(student));
+
+        actions.append(editButton, deleteButton);
+        actionCell.appendChild(actions);
+        row.appendChild(actionCell);
+        studentList.appendChild(row);
+      });
+    }
+
+    async function loadStudents() {
+      const loadId = ++latestLoad;
+      const searchTerm = searchInput.value.trim();
+      studentList.innerHTML = '<tr><td class="loading" colspan="5">Loading students…</td></tr>';
+      try {
+        const query = searchTerm ? `?q=${encodeURIComponent(searchTerm)}` : "";
+        const students = await request(`/api/students${query}`);
+        if (loadId !== latestLoad) return;
+        renderStudents(students, searchTerm);
+      } catch (error) {
+        if (loadId !== latestLoad) return;
+        studentCount.textContent = "!";
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "loading";
+        cell.colSpan = 5;
+        cell.textContent = error.message;
+        row.appendChild(cell);
+        studentList.replaceChildren(row);
+      }
+    }
+
+    function resetForm() {
+      form.reset();
+      idInput.value = "";
+      formTitle.textContent = "Add a student";
+      formNote.textContent = "Enter the student's details below.";
+      submitButton.textContent = "Add student";
+      cancelButton.hidden = true;
+      showNotice("");
+    }
+
+    function startEditing(student) {
+      idInput.value = student.id;
+      nameInput.value = student.name;
+      emailInput.value = student.email || "";
+      courseInput.value = student.course;
+      yearLevelInput.value = student.yearLevel ?? "";
+      formTitle.textContent = "Edit student";
+      formNote.textContent = `Updating student #${student.id}.`;
+      submitButton.textContent = "Save changes";
+      cancelButton.hidden = false;
+      showNotice("");
+      nameInput.focus();
+      document.querySelector(".form-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function deleteStudent(student) {
+      if (!window.confirm(`Delete ${student.name}? This cannot be undone.`)) return;
+      try {
+        await request(`/api/students/${student.id}`, { method: "DELETE" });
+        if (idInput.value === String(student.id)) resetForm();
+        showNotice(`${student.name} was deleted.`);
+        await loadStudents();
+      } catch (error) {
+        showNotice(error.message, true);
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = idInput.value;
+      const payload = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        course: courseInput.value.trim(),
+        yearLevel: yearLevelInput.value,
+      };
+      const isEditing = Boolean(id);
+      submitButton.disabled = true;
+      submitButton.textContent = isEditing ? "Saving…" : "Adding…";
+      showNotice("");
+
+      try {
+        await request(isEditing ? `/api/students/${id}` : "/api/students", {
+          method: isEditing ? "PUT" : "POST",
+          body: JSON.stringify(payload),
+        });
+        resetForm();
+        showNotice(isEditing ? "Student details updated." : "Student added successfully.");
+        await loadStudents();
+      } catch (error) {
+        showNotice(error.message, true);
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = idInput.value ? "Save changes" : "Add student";
+      }
+    });
+
+    cancelButton.addEventListener("click", resetForm);
+    searchInput.addEventListener("input", () => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(loadStudents, 200);
+    });
+    loadStudents();
+  </script>
+</body>
+</html>
