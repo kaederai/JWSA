@@ -114,6 +114,7 @@
     }
 
     .password-toggle:hover { background: var(--green-soft); color: var(--green); }
+    .password-toggle[hidden] { display: none; }
     .password-toggle:active { transform: translateY(-50%); }
     .password-toggle:focus-visible { outline: 3px solid rgba(49, 90, 67, .25); outline-offset: 2px; }
     .password-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -152,7 +153,7 @@
         <span>Password</span>
         <div class="password-control">
           <input id="password" name="password" type="password" autocomplete="current-password" required>
-          <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+          <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
               <circle cx="12" cy="12" r="3"></circle>
@@ -171,13 +172,30 @@
   <script>
     const passwordInput = document.querySelector('#password');
     const passwordToggle = document.querySelector('#password-toggle');
+    const eyeSlash = passwordToggle.querySelector('.eye-slash');
+
+    function syncPasswordToggle() {
+      const hasPassword = passwordInput.value.length > 0;
+      passwordToggle.hidden = !hasPassword;
+
+      if (!hasPassword) {
+        passwordInput.type = 'password';
+        passwordToggle.setAttribute('aria-label', 'Show password');
+        passwordToggle.setAttribute('aria-pressed', 'false');
+        eyeSlash.hidden = false;
+      }
+    }
+
+    passwordInput.addEventListener('input', syncPasswordToggle);
+    passwordInput.addEventListener('change', syncPasswordToggle);
+    syncPasswordToggle();
 
     passwordToggle.addEventListener('click', () => {
       const showPassword = passwordInput.type === 'password';
       passwordInput.type = showPassword ? 'text' : 'password';
       passwordToggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
       passwordToggle.setAttribute('aria-pressed', String(showPassword));
-      passwordToggle.querySelector('.eye-slash').hidden = showPassword;
+      eyeSlash.hidden = showPassword;
       passwordInput.focus();
     });
 
