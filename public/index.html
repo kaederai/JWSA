@@ -40,6 +40,7 @@
     .layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; align-items: start; }
     .panel { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: 0 8px 28px rgba(31, 43, 31, .035); }
     .form-panel { padding: 22px; }
+    .form-panel.editing { border-color: #9db5a1; box-shadow: 0 0 0 3px rgba(49, 90, 67, .08), 0 8px 28px rgba(31, 43, 31, .045); }
     .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 19px; }
     h2 { margin: 0; font-size: 16px; letter-spacing: -.025em; }
     .form-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
@@ -128,6 +129,7 @@
         <div class="section-heading">
           <div>
             <h2 id="form-title">Add a student</h2>
+            <p class="form-note" id="form-note">Enter the student's details below.</p>
           </div>
         </div>
         <form id="student-form">
@@ -187,6 +189,7 @@
     const yearLevelInput = document.querySelector("#student-year-level");
     const formTitle = document.querySelector("#form-title");
     const formNote = document.querySelector("#form-note");
+    const formPanel = document.querySelector(".form-panel");
     const submitButton = document.querySelector("#submit-button");
     const cancelButton = document.querySelector("#cancel-edit");
     const notice = document.querySelector("#notice");
@@ -301,6 +304,7 @@
       idInput.value = "";
       formTitle.textContent = "Add a student";
       formNote.textContent = "Enter the student's details below.";
+      formPanel.classList.remove("editing");
       submitButton.textContent = "Add student";
       cancelButton.hidden = true;
       showNotice("");
@@ -314,6 +318,7 @@
       yearLevelInput.value = student.yearLevel ?? "";
       formTitle.textContent = "Edit student";
       formNote.textContent = `Updating student #${student.id}.`;
+      formPanel.classList.add("editing");
       submitButton.textContent = "Save changes";
       cancelButton.hidden = false;
       showNotice("");
