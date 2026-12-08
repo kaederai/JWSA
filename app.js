@@ -11,13 +11,51 @@ const mongoose = require('mongoose');
 const path = require('path');
 const Student = require('./models/Student');
 const studentRoutes = require('./routes/studentRoute');
+const {
+    clearAuthCookie,
+    isAuthenticated,
+    issueAuthCookie,
+    requireAuth,
+    verifyCredentials
+} = require('./middleware/auth');
 
 const app = express();
 const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/StudentDB';
 const studentPage = path.join(__dirname, 'public', 'index.html');
+const loginPage = path.join(__dirname, 'public', 'login.html');
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
+app.use(express.urlencoded({ extended: false, limit: '8kb' }));
+
+app.get('/login', (req, res, next) => {
+    if (isAuthenticated(req)) return res.redirect('/');
+    return res.sendFile(loginPage, (error) => {
+        if (error) next(error);
+    });
+});
+
+app.post('/login', (req, res) => {
+    if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD) {
+        console.error('Admin login is unavailable: set ADMIN_USERNAME and ADMIN_PASSWORD.');
+        return res.status(503).send('Admin login is not configured. Set the admin credentials in the service environment.');
+    }
+
+    if (!verifyCredentials(req.body.username, req.body.password)) {
+        return res.redirect(303, '/login?error=1');
+    }
+
+    issueAuthCookie(res);
+    return res.redirect(303, '/');
+});
+
+app.post('/logout', (req, res) => {
+    clearAuthCookie(res);
+    return res.redirect(303, '/login');
+});
+
+app.use(requireAuth);
+
 app.use('/api/students', studentRoutes);
 
 app.get('/', (req, res, next) => {
