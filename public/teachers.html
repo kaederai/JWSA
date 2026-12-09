@@ -1,0 +1,389 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Teachers | JWSA Express</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20261f;
+      --muted: #747a70;
+      --line: #e5e8df;
+      --paper: #ffffff;
+      --canvas: #f7f7f2;
+      --green: #315a43;
+      --green-dark: #234532;
+      --green-soft: #edf3ec;
+      --yellow: #f0d778;
+      --red: #a8443b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .intro-actions { display: flex; align-items: center; gap: 10px; }
+    .intro-actions a { display: grid; place-items: center; text-decoration: none; }
+    .eyebrow { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.08; letter-spacing: -.055em; }
+    .subtitle { margin: 11px 0 0; color: var(--muted); font-size: 15px; }
+
+    .layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .panel { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: 0 8px 28px rgba(31, 43, 31, .035); }
+    .form-panel { padding: 22px; }
+    .form-panel.editing { border-color: #9db5a1; box-shadow: 0 0 0 3px rgba(49, 90, 67, .08), 0 8px 28px rgba(31, 43, 31, .045); }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 19px; }
+    h2 { margin: 0; font-size: 16px; letter-spacing: -.025em; }
+    .form-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .field { display: block; margin-top: 15px; }
+    .field span { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 700; }
+    input {
+      width: 100%; height: 43px; padding: 0 12px; border: 1px solid var(--line);
+      border-radius: 9px; outline: none; background: white; color: var(--ink); font: inherit; font-size: 13px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: #71917a; box-shadow: 0 0 0 3px rgba(49, 90, 67, .1); }
+    button { font: inherit; cursor: pointer; }
+    .primary-button {
+      width: 100%; min-height: 43px; margin-top: 20px; padding: 0 15px; border: 0; border-radius: 9px;
+      background: var(--green); color: white; font-size: 13px; font-weight: 700; transition: background .15s, transform .15s;
+    }
+    .primary-button:hover { background: var(--green-dark); }
+    .primary-button:active { transform: translateY(1px); }
+    .secondary-button, .icon-button {
+      min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px;
+      background: white; color: var(--ink); font-size: 12px; font-weight: 650;
+    }
+    .secondary-button:hover, .icon-button:hover { background: #f6f7f3; }
+    .cancel-button { width: 100%; margin-top: 9px; }
+    .notice { min-height: 17px; margin: 12px 0 0; color: var(--green); font-size: 12px; line-height: 1.4; }
+    .notice.error { color: var(--red); }
+
+    .list-panel { min-width: 0; }
+    .list-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+    .list-title { display: flex; align-items: center; gap: 10px; }
+    .count-badge { display: grid; min-width: 25px; height: 25px; place-items: center; padding: 0 7px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; }
+    .list-tools { display: flex; align-items: center; gap: 9px; }
+    .search-input { width: min(260px, 34vw); height: 36px; font-size: 12px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 12px 18px; background: #fbfcf9; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    td { padding: 14px 18px; border-top: 1px solid #eef0eb; font-size: 13px; }
+    td:first-child { width: 68px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .teacher-name { font-weight: 700; }
+    .subject-pill { display: inline-block; padding: 5px 9px; border-radius: 20px; background: #f4f5f0; color: #535b50; font-size: 11px; font-weight: 650; }
+    .actions { display: flex; justify-content: flex-end; gap: 7px; }
+    .action-button { min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); font-size: 11px; font-weight: 650; }
+    .action-button:hover { background: #f6f7f3; }
+    .action-button.delete { color: var(--red); }
+    .empty-state { padding: 44px 20px; text-align: center; color: var(--muted); }
+    .empty-icon { display: grid; width: 42px; height: 42px; margin: 0 auto 12px; place-items: center; border-radius: 14px; background: var(--green-soft); color: var(--green); font-size: 20px; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13px; }
+    .empty-state span { font-size: 12px; }
+    .loading { padding: 28px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    @media (max-width: 760px) {
+      main { padding: 34px 16px 44px; }
+      .intro { align-items: start; margin-bottom: 22px; }
+      .layout { grid-template-columns: 1fr; }
+      .form-panel { order: 0; }
+    }
+    @media (max-width: 480px) {
+      .intro { display: block; }
+      .subtitle { font-size: 13px; }
+      .list-header { padding: 16px; }
+      .list-header { flex-wrap: wrap; }
+      .list-tools { flex: 1; }
+      .search-input { min-width: 0; width: 100%; }
+      th, td { padding: 12px; }
+      td:first-child { width: 48px; }
+      .actions { gap: 5px; }
+      .action-button { padding: 0 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Teacher records</p>
+        <h1 id="page-title">Teacher Management</h1>
+      
+      </div>
+      <div class="intro-actions">
+        <a class="secondary-button" href="/">Manage students</a>
+        <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="form-title">Add a teacher</h2>
+            <p class="form-note" id="form-note">Enter the teacher's details below.</p>
+          </div>
+        </div>
+        <form id="teacher-form">
+          <input type="hidden" id="teacher-id">
+          <label class="field" for="teacher-name">
+            <span>Full name</span>
+            <input id="teacher-name" name="name" type="text" maxlength="100" required>
+          </label>
+          <label class="field" for="teacher-email">
+            <span>Email</span>
+            <input id="teacher-email" name="email" type="email" maxlength="100" required>
+          </label>
+          <label class="field" for="teacher-subject">
+            <span>Subject</span>
+            <input id="teacher-subject" name="subject" type="text" maxlength="50" required>
+          </label>
+          <label class="field" for="teacher-department">
+            <span>Department</span>
+            <input id="teacher-department" name="department" type="text" maxlength="100" required>
+          </label>
+          <button class="primary-button" id="submit-button" type="submit">Add teacher</button>
+          <button class="secondary-button cancel-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+          <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="list-title">
+        <div class="list-header">
+          <div class="list-title">
+            <h2 id="list-title">All teachers</h2>
+            <span class="count-badge" id="teacher-count">0</span>
+          </div>
+          <div class="list-tools">
+            <input class="search-input" id="teacher-search" type="search" placeholder="Search all teachers..." aria-label="Search teacher records">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Subject</th><th>Department</th><th aria-label="Actions"></th></tr>
+            </thead>
+            <tbody id="teacher-list">
+              <tr><td class="loading" colspan="5">Loading teachersâ€¦</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const form = document.querySelector("#teacher-form");
+    const idInput = document.querySelector("#teacher-id");
+    const nameInput = document.querySelector("#teacher-name");
+    const emailInput = document.querySelector("#teacher-email");
+    const subjectInput = document.querySelector("#teacher-subject");
+    const departmentInput = document.querySelector("#teacher-department");
+    const formTitle = document.querySelector("#form-title");
+    const formNote = document.querySelector("#form-note");
+    const formPanel = document.querySelector(".form-panel");
+    const submitButton = document.querySelector("#submit-button");
+    const cancelButton = document.querySelector("#cancel-edit");
+    const notice = document.querySelector("#notice");
+    const teacherList = document.querySelector("#teacher-list");
+    const teacherCount = document.querySelector("#teacher-count");
+    const searchInput = document.querySelector("#teacher-search");
+    const logoutButton = document.querySelector("#logout-button");
+    let searchTimer;
+    let latestLoad = 0;
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...options.headers },
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || "Something went wrong.");
+      return result;
+    }
+
+    function showNotice(message, isError = false) {
+      notice.textContent = message;
+      notice.classList.toggle("error", isError);
+    }
+
+    function addCell(row, value, className = "") {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (className) cell.className = className;
+      row.appendChild(cell);
+      return cell;
+    }
+
+    function renderTeachers(teachers, searchTerm = "") {
+      teacherCount.textContent = teachers.length;
+      teacherList.replaceChildren();
+
+      if (teachers.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.innerHTML = '<div class="empty-state"><span class="empty-icon" aria-hidden="true">ï¼‹</span><strong>No teachers yet</strong><span>Add a teacher using the form to get started.</span></div>';
+        if (searchTerm) {
+          cell.querySelector("strong").textContent = "No matching teachers";
+          cell.querySelector(".empty-state span:last-child").textContent = "Try a different search term.";
+        }
+        row.appendChild(cell);
+        teacherList.appendChild(row);
+        return;
+      }
+
+      teachers.forEach((teacher) => {
+        const row = document.createElement("tr");
+        addCell(row, teacher.name, "teacher-name");
+        addCell(row, teacher.email || "â€”");
+
+        const subjectCell = document.createElement("td");
+        const subjectPill = document.createElement("span");
+        subjectPill.className = "subject-pill";
+        subjectPill.textContent = teacher.subject;
+        subjectCell.appendChild(subjectPill);
+        row.appendChild(subjectCell);
+        addCell(row, teacher.department ?? "â€”");
+
+        const actionCell = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "action-button";
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => startEditing(teacher));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "action-button delete";
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteTeacher(teacher));
+
+        actions.append(editButton, deleteButton);
+        actionCell.appendChild(actions);
+        row.appendChild(actionCell);
+        teacherList.appendChild(row);
+      });
+    }
+
+    async function loadTeachers() {
+      const loadId = ++latestLoad;
+      const searchTerm = searchInput.value.trim();
+      teacherList.innerHTML = '<tr><td class="loading" colspan="5">Loading teachersâ€¦</td></tr>';
+      try {
+        const query = searchTerm ? `?q=${encodeURIComponent(searchTerm)}` : "";
+        const teachers = await request(`/api/teachers${query}`);
+        if (loadId !== latestLoad) return;
+        renderTeachers(teachers, searchTerm);
+      } catch (error) {
+        if (loadId !== latestLoad) return;
+        teacherCount.textContent = "!";
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "loading";
+        cell.colSpan = 5;
+        cell.textContent = error.message;
+        row.appendChild(cell);
+        teacherList.replaceChildren(row);
+      }
+    }
+
+    function resetForm() {
+      form.reset();
+      idInput.value = "";
+      formTitle.textContent = "Add a teacher";
+      formNote.textContent = "Enter the teacher's details below.";
+      formPanel.classList.remove("editing");
+      submitButton.textContent = "Add teacher";
+      cancelButton.hidden = true;
+      showNotice("");
+    }
+
+    function startEditing(teacher) {
+      idInput.value = teacher.id;
+      nameInput.value = teacher.name;
+      emailInput.value = teacher.email || "";
+      subjectInput.value = teacher.subject;
+      departmentInput.value = teacher.department ?? "";
+      formTitle.textContent = "Edit teacher";
+      formNote.textContent = `Updating teacher #${teacher.id}.`;
+      formPanel.classList.add("editing");
+      submitButton.textContent = "Save changes";
+      cancelButton.hidden = false;
+      showNotice("");
+      nameInput.focus();
+      document.querySelector(".form-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function deleteTeacher(teacher) {
+      if (!window.confirm(`Delete ${teacher.name}? This cannot be undone.`)) return;
+      try {
+        await request(`/api/teachers/${teacher.id}`, { method: "DELETE" });
+        if (idInput.value === String(teacher.id)) resetForm();
+        showNotice(`${teacher.name} was deleted.`);
+        await loadTeachers();
+      } catch (error) {
+        showNotice(error.message, true);
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = idInput.value;
+      const payload = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        subject: subjectInput.value.trim(),
+        department: departmentInput.value,
+      };
+      const isEditing = Boolean(id);
+      submitButton.disabled = true;
+      submitButton.textContent = isEditing ? "Savingâ€¦" : "Addingâ€¦";
+      showNotice("");
+
+      try {
+        await request(isEditing ? `/api/teachers/${id}` : "/api/teachers", {
+          method: isEditing ? "PUT" : "POST",
+          body: JSON.stringify(payload),
+        });
+        resetForm();
+        showNotice(isEditing ? "Teacher details updated." : "Teacher added successfully.");
+        await loadTeachers();
+      } catch (error) {
+        showNotice(error.message, true);
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = idInput.value ? "Save changes" : "Add teacher";
+      }
+    });
+
+    cancelButton.addEventListener("click", resetForm);
+    logoutButton.addEventListener("click", async () => {
+      try {
+        await fetch("/logout", { method: "POST" });
+      } finally {
+        window.location.assign("/login");
+      }
+    });
+    searchInput.addEventListener("input", () => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(loadTeachers, 200);
+    });
+    loadTeachers();
+  </script>
+</body>
+</html>
+

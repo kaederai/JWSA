@@ -11,6 +11,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 const Student = require('./models/Student');
 const studentRoutes = require('./routes/studentRoute');
+const teacherRoutes = require('./routes/teacherRoute');
 const {
     clearAuthCookie,
     isAuthenticated,
@@ -57,6 +58,13 @@ app.post('/logout', (req, res) => {
 app.use(requireAuth);
 
 app.use('/api/students', studentRoutes);
+app.use('/api/teachers', teacherRoutes);
+
+app.get('/teachers', (req, res, next) => {
+    res.sendFile(path.join(__dirname, 'public', 'teachers.html'), (error) => {
+        if (error) next(error);
+    });
+});
 
 app.get('/', (req, res, next) => {
     res.sendFile(studentPage, (error) => {
@@ -116,13 +124,13 @@ async function startServer() {
 
     const port = Number(process.env.PORT) || 3000;
     return app.listen(port, () => {
-        console.log(`Student API is running at http://localhost:${port}`);
+        console.log(`JWSA Express is running at http://localhost:${port}`);
     });
 }
 
 if (require.main === module) {
     startServer().catch((error) => {
-        console.error(`Unable to start Student API: ${error.message}`);
+        console.error(`Unable to start JWSA Express: ${error.message}`);
         process.exitCode = 1;
     });
 }

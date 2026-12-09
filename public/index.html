@@ -33,6 +33,7 @@
     main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
     .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
     .intro-actions { display: flex; align-items: center; gap: 10px; }
+    .intro-actions a { display: grid; place-items: center; text-decoration: none; }
     .eyebrow { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.08; letter-spacing: -.055em; }
     .subtitle { margin: 11px 0 0; color: var(--muted); font-size: 15px; }
@@ -120,6 +121,7 @@
       
       </div>
       <div class="intro-actions">
+        <a class="secondary-button" href="/teachers">Manage teachers</a>
         <button class="secondary-button" id="logout-button" type="button">Sign out</button>
       </div>
     </section>
